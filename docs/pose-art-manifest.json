@@ -1,0 +1,82 @@
+[
+  {
+    "id": "woman-stroll",
+    "source": "exec-7c80dc2a-b02a-47a3-a861-5048f08d8062.png",
+    "tool": "built-in imagegen",
+    "date": "2026-09-22",
+    "prompt": "Create a photoreal full-body adult woman in cream trousers, black top and sneakers casually strolling, transparent portrait 2:3 background, head at 12% and soles at 92%. Centered, natural human anatomy, no text or logos.",
+    "native": "ios/Resources/Assets.xcassets/woman-stroll.imageset/woman-stroll.png",
+    "web": "web/assets/poses/woman-stroll.png",
+    "promptRecord": "summary"
+  },
+  {
+    "id": "man-stroll",
+    "source": "exec-87db26b4-2053-4ffa-bf50-50adfea05289.png",
+    "tool": "built-in imagegen",
+    "date": "2026-09-22",
+    "prompt": "Create a photoreal full-body adult man in white linen shirt, charcoal trousers and sneakers casually strolling, transparent portrait 2:3 background, head at 12% and soles at 92%. Centered, natural human anatomy, no text or logos.",
+    "native": "ios/Resources/Assets.xcassets/man-stroll.imageset/man-stroll.png",
+    "web": "web/assets/poses/man-stroll.png",
+    "promptRecord": "summary"
+  },
+  {
+    "id": "woman-sunlight",
+    "source": "exec-6fd03fdd-90a7-41bf-a4bf-b32d10f71997.png",
+    "tool": "built-in imagegen",
+    "date": "2026-09-22",
+    "prompt": "Use case: photorealistic-natural. Asset: single human pose cutout for a premium iPhone camera coach. adult woman of South Asian appearance in flowing light olive ankle-length dress and flat sandals, long dark hair. Standing with weight on one leg, other knee softly bent, left arm raised loosely with fingertips near hair above ear, right hand relaxed by hip. Gentle head tilt toward the light. Elegant natural relaxed stance, no exaggerated arching. Beautiful believable adult human anatomy, anatomically correct hands, face and limbs, natural proportions. Luxury editorial full-body portrait photography, soft studio light, entire head and both shoes visible, portrait 2:3 aspect, person centered at x50%, top of head at y8%, soles y94%, 8% side padding. GENUINELY TRANSPARENT ALPHA BACKGROUND, no floor, no backdrop, NO cast shadow or outer glow or halo, precise clean cutout edges. One person only. No text, logos, watermark or props. Not a mannequin or cartoon.",
+    "native": "ios/Resources/Assets.xcassets/woman-sunlight.imageset/woman-sunlight.png",
+    "web": "web/assets/poses/woman-sunlight.png",
+    "promptRecord": "verbatim"
+  },
+  {
+    "id": "man-editorial",
+    "source": "exec-764d2089-cde0-4e84-9ccb-627e88616a83.png",
+    "tool": "built-in imagegen",
+    "date": "2026-09-22",
+    "prompt": "Use case: photorealistic-natural. Asset: single human pose cutout for a premium iPhone camera coach. adult Black man in cream knit polo and dark tailored trousers with loafers, short natural hair. Standing with feet shoulder-width apart, weight on right leg, both arms folded loosely and low across midriff, shoulders dropped, head turned subtly left, relaxed friendly confident expression. Beautiful believable adult human anatomy, anatomically correct hands, face and limbs, natural proportions. Luxury editorial full-body portrait photography, soft studio light, entire head and both shoes visible, portrait 2:3 aspect, person centered at x50%, top of head at y8%, soles y94%, 8% side padding. GENUINELY TRANSPARENT ALPHA BACKGROUND, no floor, no backdrop, NO cast shadow or outer glow or halo, precise clean cutout edges. One person only. No text, logos, watermark or props. Not a mannequin or cartoon.",
+    "native": "ios/Resources/Assets.xcassets/man-editorial.imageset/man-editorial.png",
+    "web": "web/assets/poses/man-editorial.png",
+    "promptRecord": "verbatim"
+  },
+  {
+    "id": "woman-turn",
+    "source": "exec-2a687aa8-97dc-4ea2-8920-0b752d608bf5.png",
+    "tool": "built-in imagegen",
+    "date": "2026-09-22",
+    "prompt": "Use case: photorealistic-natural. Asset: single human pose cutout for a premium iPhone camera coach. adult East Asian woman in a loose ivory blouse, classic straight blue jeans and white sneakers, shoulder-length black hair. Full body three-quarter turned away with her back and left side visible, head turning gently over left shoulder toward lens, left hand resting at hip, right arm relaxed, ankles lightly crossed. Beautiful believable adult human anatomy, anatomically correct hands, face and limbs, natural proportions. Luxury editorial full-body portrait photography, soft studio light, entire head and both shoes visible, portrait 2:3 aspect, person centered at x50%, top of head at y8%, soles y94%, 8% side padding. GENUINELY TRANSPARENT ALPHA BACKGROUND, no floor, no backdrop, NO cast shadow or outer glow or halo, precise clean cutout edges. One person only. No text, logos, watermark or props. Not a mannequin or cartoon.",
+    "native": "ios/Resources/Assets.xcassets/woman-turn.imageset/woman-turn.png",
+    "web": "web/assets/poses/woman-turn.png",
+    "promptRecord": "verbatim"
+  },
+  {
+    "id": "man-lean",
+    "source": "exec-db1fbf62-c2e4-44fa-b9ed-8ee0fbfeabd6.png",
+    "tool": "built-in imagegen",
+    "date": "2026-09-22",
+    "prompt": "Use case: photorealistic-natural. Asset: single human pose cutout for premium iPhone camera coaching. adult South Asian man in olive overshirt over white T-shirt, beige chinos and white sneakers. Full body easy standing lean to left, ankles crossed lightly, right hand in pocket, left thumb loosely touching jacket lapel, eyes softly toward lens. Keep torso balanced and naturally tilted as if lightly leaning beside a wall, but NO WALL in image. Beautiful realistic adult anatomy, natural proportions, anatomically correct hands and limbs. Luxury full-body editorial portrait, soft studio light. All hair and entire shoes visible, person centered in portrait 2:3 canvas, top of head around y12% and feet y94% (for seated person head around y35%), plenty of margin. GENUINELY TRANSPARENT alpha background, no floor or backdrop, NO halo or glow, clean precise alpha edges. No text, logos, watermark, extra people. Real person, not stick figure or mannequin.",
+    "native": "ios/Resources/Assets.xcassets/man-lean.imageset/man-lean.png",
+    "web": "web/assets/poses/man-lean.png",
+    "promptRecord": "verbatim"
+  },
+  {
+    "id": "woman-seated",
+    "source": "exec-517649a6-e700-4bb4-b45b-d8cd14f46e88.png",
+    "tool": "built-in imagegen",
+    "date": "2026-09-22",
+    "prompt": "Use case: photorealistic-natural. Asset: single human pose cutout for premium iPhone camera coaching. adult Black woman with short natural curls, cream blouse with sleeves rolled, deep cocoa wide-leg trousers and flat loafers. Seated comfortably on the very edge of a minimal low off-white cube, knees at a soft diagonal to the right, both feet visibly grounded, hands relaxed one over other on her knee, back naturally straight, friendly calm expression. Include the small simple cube because this is a seated pose reference. Beautiful realistic adult anatomy, natural proportions, anatomically correct hands and limbs. Luxury full-body editorial portrait, soft studio light. All hair and entire shoes visible, person centered in portrait 2:3 canvas, top of head around y12% and feet y94% (for seated person head around y35%), plenty of margin. GENUINELY TRANSPARENT alpha background, no floor or backdrop, NO halo or glow, clean precise alpha edges. No text, logos, watermark, extra people. Real person, not stick figure or mannequin.",
+    "native": "ios/Resources/Assets.xcassets/woman-seated.imageset/woman-seated.png",
+    "web": "web/assets/poses/woman-seated.png",
+    "promptRecord": "verbatim"
+  },
+  {
+    "id": "man-seated",
+    "source": "exec-72e14ec0-49bf-44e6-bc20-87faea94ff7a.png",
+    "tool": "built-in imagegen",
+    "date": "2026-09-22",
+    "prompt": "Use case: photorealistic-natural. Asset: single human pose cutout for premium iPhone camera coaching. adult East Asian man with short black hair, relaxed navy knit polo and beige straight trousers, white sneakers. Seated on front edge of a minimal low off-white cube, elbows resting loosely on thighs, hands relaxed apart, feet grounded and knees slightly apart, torso leaning a little forward, authentic friendly expression looking just past lens. Include the small simple cube because this is a seated pose reference. Beautiful realistic adult anatomy, natural proportions, anatomically correct hands and limbs. Luxury full-body editorial portrait, soft studio light. All hair and entire shoes visible, person centered in portrait 2:3 canvas, top of head around y12% and feet y94% (for seated person head around y35%), plenty of margin. GENUINELY TRANSPARENT alpha background, no floor or backdrop, NO halo or glow, clean precise alpha edges. No text, logos, watermark, extra people. Real person, not stick figure or mannequin.",
+    "native": "ios/Resources/Assets.xcassets/man-seated.imageset/man-seated.png",
+    "web": "web/assets/poses/man-seated.png",
+    "promptRecord": "verbatim"
+  }
+]

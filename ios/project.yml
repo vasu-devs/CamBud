@@ -1,0 +1,67 @@
+name: CamBud
+options:
+  bundleIdPrefix: com.cambud
+  deploymentTarget:
+    iOS: '17.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    TARGETED_DEVICE_FAMILY: '1'
+    MARKETING_VERSION: '0.1.0'
+    CURRENT_PROJECT_VERSION: '1'
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  CamBud:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - path: Resources
+        buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: CamBud
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSCameraUsageDescription: CamBud uses your camera to suggest poses and capture your photos. Scene analysis stays on your iPhone.
+        NSPhotoLibraryAddUsageDescription: Save the photos you choose to your photo library.
+        ITSAppUsesNonExemptEncryption: NO
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cambud.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  CamBudTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+      - path: Config/CamBud.storekit
+        buildPhase: resources
+    dependencies:
+      - target: CamBud
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  CamBudUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: CamBud
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  CamBud:
+    build:
+      targets:
+        CamBud: all
+        CamBudTests: [test]
+        CamBudUITests: [test]
+    test:
+      targets: [CamBudTests, CamBudUITests]
+    run:
+      config: Debug
+      storeKitConfiguration: Config/CamBud.storekit

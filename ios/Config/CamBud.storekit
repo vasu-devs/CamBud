@@ -1,0 +1,62 @@
+{
+  "identifier": "3F710AA9-A083-4F3A-A483-CAB000000001",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "50",
+      "localizations": [
+        {
+          "description": "50 saved photos. Local test price only.",
+          "displayName": "50 moments",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.cambud.photos.50",
+      "referenceName": "50 moments",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "7.99",
+      "familyShareable": false,
+      "internalID": "200",
+      "localizations": [
+        {
+          "description": "200 saved photos. Local test price only.",
+          "displayName": "200 moments",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.cambud.photos.200",
+      "referenceName": "200 moments",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "studio",
+      "localizations": [
+        {
+          "description": "Unlimited on-device photos. Local test price only.",
+          "displayName": "CamBud Studio",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.cambud.pro.lifetime",
+      "referenceName": "CamBud Studio",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "cambud",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CamBud iPhone app and dependency-free interactive companion preview",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs",
+    "check": "node --check web/app.js && node --check web/core.js && node --check web/poses.js && node --check server/decision.mjs && node --check server/main.mjs && node --check scripts/serve.mjs",
+    "gateway": "node --env-file=.env server/main.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

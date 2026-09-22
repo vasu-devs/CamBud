@@ -1,0 +1,21 @@
+name: Private iOS verification (owned Mac only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cambud-ios-owned-mac
+  cancel-in-progress: false
+jobs:
+  verify:
+    # No GitHub-hosted macOS minutes. Requires an existing user-owned Mac runner.
+    # This workflow never runs on push and was not dispatched during development.
+    runs-on: [self-hosted, macOS, cambud-ios]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and run tests
+        run: bash scripts/test-ios.sh
+      # Leave logs/results on the owned runner; no billed artifact storage upload.

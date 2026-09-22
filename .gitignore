@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+ios/*.xcodeproj/
+ios/build/
+*.xcuserstate
+test-results/
+.runtime/
+.env
+.env.*
+!.env.example
+*.p12
+*.mobileprovision
+*.xcresult/
+ios/Info.plist
