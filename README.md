@@ -1,36 +1,40 @@
-# CamBud for iPhone
+# CamBud — open the camera, step into the shadows
 
-Private native SwiftUI camera app, targeting iOS 17+. A sage-and-cream editorial discovery screen leads into a dark camera studio with photographic human pose guides, on-device scene recognition, joint-based coaching, and photo-credit packs.
+Private native iPhone camera app for automatic scene-aware solo and group posing. **The app opens directly into the camera.** It reads the live scene, counts visible people and creates anonymous pose shadows that show where each person should stand. One person gets one shadow, two get a paired arrangement, three get a group arrangement. The saved photo is a clean upright 3:4 portrait.
 
-**Status: native implementation prepared, not yet compiled or device-verified.** Development took place on Windows; XcodeBuildMCP returned `spawn xcrun ENOENT`. The owner requested no build charges. No hosted build, paid AI request, public deployment, TestFlight upload, or App Store submission was run. See [verification](docs/VERIFICATION.md).
+**Platform status:** iOS source implemented; native compilation and real-iPhone verification are still pending. This Windows workspace has no Xcode; XcodeBuildMCP failed with `spawn xcrun ENOENT`. The owner disallowed chargeable builds. No hosted runner, paid AI inference, public deployment or store upload was started.
 
-## Native features
+## Camera flow
 
-- Eight original AI-generated human references: four Women and four Men, with walking, editorial, turned and seated poses. Collections are selected by the user; no gender inference. Full photographic reference or translucent silhouette; drag, resize, mirror and change opacity.
-- AVFoundation rear/front cameras, portrait JPEG capture, camera permission recovery, grid and 0/3/10-second timer. Guides never enter the captured JPEG. Camera stops when leaving the studio or backgrounding.
-- Apple Vision body tracking at most 5 Hz, scene classification at most once every 2 seconds, light advice and manual scene override. Approximate pose feedback uses torso-normalized joint geometry, visibility checks and mirror handling. Reference images are analyzed with the same detector; curated landmarks are the fallback. Calibration and performance still need real-device validation.
-- Scene/style ranking, seated-only choices, favorites, search, local gallery, Photos export and system sharing.
-- StoreKit 2: 10 welcome photos, consumable 50/200 photo packs, and a one-time Studio unlock for unlimited **on-device** captures. Display prices come from Apple. The checked-in StoreKit prices are local test examples, not approved production prices.
-- Keychain credit journal: verified transaction grants, duplicate-delivery protection, revocation tombstones, charge only after gallery save, and recovery if interrupted between save and debit. Consumable balance is local to one device; account-based recovery is a release requirement before a wider paid launch.
-- Optional Jev typed pose selection with a confidence/margin gate and a configurable OpenAI reasoning fallback. Both are **off by default**, including a zero provider-call budget. No camera frames or joint coordinates are uploaded. The private gateway is development infrastructure, not a deployed production backend.
+1. Open CamBud and grant camera permission. Returning to the camera tab resumes the camera; leaving it or backgrounding stops it.
+2. AVFoundation supplies frames to Apple Vision. Body observations for every sufficiently visible person are retained, not just a single subject. People detection runs at most 5 Hz; scene/light inference at most once every 2 seconds.
+3. A scene- and count-aware composition engine selects and places anonymous vector silhouettes. It supports one through six people. With nobody visible, a clearly labelled starter shadow invites someone into the scene. Above six people, individual shadows are hidden and group framing remains available.
+4. A count change must persist for 0.8 seconds; scene changes require two consistent readings. Targets stay fixed during the countdown/capture. Numbered floor markers and screen-relative joint feedback help each person find their place. Matching checks every person, visible feet and absolute position/scale; it never scores attractiveness or infers gender.
+5. Capture a portrait. Only sensor JPEG data enters the encoder. Orientation is normalized, the photo is center-cropped to 3:4, then saved. SwiftUI shadows, grid, text and countdown cannot enter that pipeline. Shadows hide during capture and photo processing.
 
-## Build and test on an owned Mac
+The catalog contains 19 curated arrangements with seven anonymous gesture rigs: walking, hand-on-hip, weight shift, sun-shading, look-back, open arms and hands near pockets. Fixed anatomical scaling prevents elongated silhouettes. The native shutter stays in a bottom inset while coaching scrolls; the browser preview adapts to small phone screens with 44px tap targets.
 
-Install Xcode with an iPhone Simulator runtime and [XcodeGen](https://github.com/yonaskolb/XcodeGen). From the repository root:
+The previous photographic model references and browsing-first interface have been removed. The app no longer asks users to choose a photographed person or a gender collection before taking a picture. An optional Another idea button offers an alternate arrangement with the same group size.
+
+## Build on an owned Mac
+
+Requires iOS 17+, Xcode with an installed iPhone Simulator runtime, and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
 bash scripts/test-ios.sh
 ```
 
-This generates `ios/CamBud.xcodeproj`, compiles and runs the unit, StoreKit and UI tests, and saves logs and screenshot attachments in `ios/build/*.xcresult`. It does not rent a Mac or invoke hosted CI. Set `CAMBUD_SIMULATOR_ID` to choose an existing simulator. Inspect the result bundle in Xcode; any compiler/test errors must be resolved before claiming a working native build.
+The script generates `ios/CamBud.xcodeproj`, compiles, runs XCTest/StoreKit/UI tests and saves the xcresult under `ios/build`. It does not rent a Mac, download a runtime or invoke hosted CI. Set `CAMBUD_SIMULATOR_ID` to select an installed simulator. Open the generated project and choose a signing team/bundle identifier for physical-iPhone testing.
 
-For a physical iPhone, open the generated project, choose a unique bundle ID and your signing team, then Run. For local purchase testing, the CamBud run scheme references `ios/Config/CamBud.storekit`. Remove the local StoreKit configuration when testing real sandbox App Store products. See [device and release checks](docs/IPHONE-RELEASE.md).
+The GitHub workflow is manual-only and targets `[self-hosted, macOS, cambud-ios]`. It was not dispatched. No billable hosted runner or artifact upload is configured. See [device acceptance](docs/IPHONE-RELEASE.md) and [verification evidence](docs/VERIFICATION.md).
 
-The GitHub workflow is **manual-only** and targets `[self-hosted, macOS, cambud-ios]`. It was not dispatched. No hosted runner or artifact-storage upload is configured.
+## Credits and optional AI
 
-## Local checks and companion preview
+Existing StoreKit support remains: 10 welcome photos, 50/200-photo packs and Studio for unlimited on-device captures. All automatic solo/group layouts are available while credits remain. The device-local Keychain journal charges only after a successful save and handles repeated transaction delivery and interrupted saves. Production prices/products and cross-device consumable recovery are not configured. Test prices in the StoreKit file are examples only.
 
-Node 22+, no package installation required:
+The core live camera analysis is on-device, with no upload or API charge. A private Debug-only Jev adapter can optionally choose between eligible group layouts from scene/count summaries. A configurable reasoning fallback handles ambiguous choices. Paid inference is **disabled**, with a zero call allowance, blank keys and no live endpoint. The backend cannot invent a layout with the wrong number of people. See [AI decisions](docs/AI-DECISIONS.md).
+
+## Local interaction preview and tests
 
 ```sh
 npm test
@@ -38,23 +42,17 @@ npm run check
 npm start
 ```
 
-The browser companion at `http://localhost:4173` previews the shared artwork, editable guides and sample capture. It is **not an iOS simulator** and does not validate the native app. Browser scene selection is manual; lighting is measured locally. The preview's Pro button only unlocks the collection for that browser session and never charges money. Download preview photos before clearing site data.
+Node 22+, no package installation. `http://localhost:4173` shows the camera interaction, shared vector shadows and a clean sample capture. The browser explicitly labels scene/group controls as **preview inputs**; it does not pretend those manual choices are live detections. Browser camera access is optional. The preview is not an iOS simulator and does not verify SwiftUI or Apple Vision.
 
-## Optional private AI integration
+## Files
 
-See [the Jev integration](docs/AI-DECISIONS.md) for the validated API contract, offline defaults, privacy boundary and production gaps. Provider keys stay server-side. The app contains no live endpoint or embedded provider credentials. Do not enable spending switches until separately authorized.
+- `ios/Sources/Composition.swift`: stabilized group planner and screen-relative matching.
+- `ios/Sources/ShadowOverlay.swift`: anonymous filled vector anatomy, placement and numbered markers.
+- `ios/Sources/CameraEngine.swift`: AVFoundation and multi-person Vision frame analysis.
+- `ios/Sources/PortraitPhoto.swift`: upright, clean 3:4 sensor-photo encoder.
+- `ios/Resources/compositions.json`: shared rigs and scene/group layout rules.
+- `ios/Tests`, `ios/UITests`: prepared native coverage, pending execution.
+- `web/composition-core.js`, `web/compositions.js`: preview renderer and parity-tested rules.
+- `server`: optional private Jev/reasoning gateway; paid requests disabled.
 
-## Project map
-
-- `ios/Sources`: native UI, camera/Vision pipeline, reference calibration, credit wallet, StoreKit, gallery and optional decision client.
-- `ios/Resources`: app icon, eight transparent human references, privacy manifest and catalog.
-- `ios/Tests`, `ios/UITests`, `ios/Config`: prepared native tests and local StoreKit configuration.
-- `server`: private decision gateway and Jev/reasoning adapters; paid calls disabled by default.
-- `web`: dependency-free companion preview using identical pose metadata/artwork.
-- `tests`: executable local catalog, image, crop, decision/fallback, gateway and no-hosted-build tests.
-
-## Creative sources
-
-The September 2026 collection draws on natural movement and candid editorial direction, not a claimed live popularity ranking. [Research and asset provenance](docs/CREATIVE-DIRECTION.md) includes source links, artwork limitations and the image-generation manifest.
-
-The browser-only forest sample is from [Unsplash](https://images.unsplash.com/photo-1441974231531-c6227db76b6e), under its [license](https://unsplash.com/license). The preview loads DM Sans and Manrope from Google Fonts with system fallbacks. Native typography uses system fonts. The app icon was created in code; human pose references were generated with the built-in Imagegen tool.
+The forest sample is [Unsplash photography](https://images.unsplash.com/photo-1441974231531-c6227db76b6e), used only by the local browser preview under the [Unsplash license](https://unsplash.com/license). Human photographic assets are no longer bundled. Shadows and app icon are code-generated.

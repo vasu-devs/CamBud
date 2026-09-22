@@ -5,14 +5,13 @@ struct CamBudApp: App {
     @State private var store = PurchaseStore()
     @State private var library = PhotoLibrary()
     @State private var cloud = CloudCoach()
-    @State private var references = PoseReferenceStore()
-    private let catalog = Result { try Pose.loadCatalog() }
+    private let catalog = Result { try CompositionCatalog.load() }
 
     var body: some SwiftUI.Scene {
         WindowGroup {
             Group {
                 switch catalog {
-                case .success(let poses): ContentView(poses: poses)
+                case .success(let catalog): ContentView(catalog: catalog)
                 case .failure:
                     ContentUnavailableView("Pose collection unavailable", systemImage: "exclamationmark.triangle", description: Text("Please reinstall CamBud or contact support. Your existing photos have not been deleted."))
                 }
@@ -20,7 +19,6 @@ struct CamBudApp: App {
             .environment(store)
             .environment(library)
             .environment(cloud)
-            .environment(references)
             .environment(store.wallet)
             .tint(Theme.ink)
             .preferredColorScheme(.light)
@@ -29,7 +27,6 @@ struct CamBudApp: App {
                 do { try store.wallet.reconcile(library.shots) } catch { store.wallet.message = error.localizedDescription }
                 await store.load()
             }
-            .task { if case .success(let poses) = catalog { await references.load(poses) } }
         }
     }
 }

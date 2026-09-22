@@ -1,16 +1,16 @@
 # Jev and optional reasoning
 
-The live camera loop runs locally: AVFoundation → Apple Vision → approximate joint coaching (at most 5 Hz). Scene/light sampling runs every two seconds. Neither depends on a network response.
+The live camera loop runs locally: AVFoundation → Apple Vision multi-person observations → stabilized group composition and approximate joint coaching (at most 5 Hz). Scene/light sampling runs every two seconds. Neither depends on a network response.
 
-The separate decision path ranks a small, curated pose catalog. The iPhone first applies collection/seated constraints and deterministic scene/mood/recency scoring. In an explicitly provisioned Debug build, a user can opt into a private decision service; requests are debounced and limited to one per 20 seconds. Late/cancelled replies are discarded. The selected pose never changes automatically underneath someone taking a photo; the returned choice moves to the front of suggestions.
+The separate decision path chooses between group layouts. The iPhone first constrains candidates to the stable detected people count and ranks their scene match. In an explicitly provisioned Debug build, a user can opt into a private decision service; requests are debounced and limited to one per 20 seconds. Late/cancelled replies are discarded. Eligible cloud replies can replace the arrangement after a stable scene/count change. The request is cancelled when a countdown starts, the camera leaves the foreground or consent is disabled; late replies are discarded.
 
 ## Provider contract
 
-[TypeSafe's quickstart](https://docs.typesafe.ai/introduction/quickstart) documents `POST https://api.typesafe.ai/v1/systemone`, a serialized state, `jev-latest`, and a typed `choice` question with candidate criteria. CamBud sends only scene category, user-selected collection/mood, seated preference and up to three recent pose IDs. Candidate descriptions come from the server-owned catalog. No photo, video, joint coordinates, identity or arbitrary user prompt is accepted.
+[TypeSafe's quickstart](https://docs.typesafe.ai/introduction/quickstart) documents `POST https://api.typesafe.ai/v1/systemone`, a serialized state, `jev-latest`, and a typed `choice` question with candidate criteria. CamBud sends only scene category, detected people count and up to three recent arrangement IDs. Candidate descriptions come from the server-owned catalog. No photo, video, joint coordinates, identity or arbitrary user prompt is accepted.
 
-Jev replies must identify an eligible pose, confidence ≥ 0.75, a complete finite probability distribution, and a margin ≥ 0.15 over the next option. These thresholds are initial engineering defaults that need evaluation; [TypeSafe explains confidence as a distribution statistic](https://docs.typesafe.ai/confidence), not proof a recommendation is correct.
+Jev replies must identify an eligible arrangement, confidence ≥ 0.75, a complete finite probability distribution, and a margin ≥ 0.15 over the next option. These thresholds are initial engineering defaults that need evaluation; [TypeSafe explains confidence as a distribution statistic](https://docs.typesafe.ai/confidence), not proof a recommendation is correct.
 
-An ambiguous valid response can invoke an optional OpenAI Responses-compatible reasoning model. `REASONING_MODEL` must be set explicitly; no premium model is silently selected. The adapter uses low reasoning effort, strict JSON-schema output constrained to the eligible pose IDs, `store:false`, a 1,024-output-token limit and a 2.5-second timeout. See [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and [reasoning](https://developers.openai.com/api/docs/guides/reasoning). Incomplete output, refusal, invalid IDs and errors retain the local choice. A failed Jev request falls directly back to local ranking instead of triggering a second billable request.
+An ambiguous valid response can invoke an optional OpenAI Responses-compatible reasoning model. `REASONING_MODEL` must be set explicitly; no premium model is silently selected. The adapter uses low reasoning effort, strict JSON-schema output constrained to the eligible arrangement IDs, `store:false`, a 1,024-output-token limit and a 2.5-second timeout. See [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and [reasoning](https://developers.openai.com/api/docs/guides/reasoning). Incomplete output, refusal, invalid IDs and errors retain the local choice. A failed Jev request falls directly back to local ranking instead of triggering a second billable request.
 
 ## Zero-spend defaults
 
@@ -29,3 +29,7 @@ The native Debug client accepts an operator-provisioned HTTPS `CAMBUD_GATEWAY_UR
 - Provide HTTPS deployment, privacy disclosures and data-retention terms before asking real users to opt in. Keep the image-free boundary unless separately redesigned and consented.
 
 No backend has been deployed. This integration is prepared source plus tested fallback behavior, not a claim of a live AI service.
+
+## Current context contract
+
+The JSON request is {"scene":"City","peopleCount":3,"recent":[]}. Responses contain planId, source and reason. The chosen plan must exist in the shared composition catalog and have exactly peopleCount slots. No photographic references are used.

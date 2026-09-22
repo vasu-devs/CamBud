@@ -8,6 +8,7 @@ final class CameraEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
     let session = AVCaptureSession()
     private let sessionQueue = DispatchQueue(label: "com.cambud.camera.session")
     private let frameQueue = DispatchQueue(label: "com.cambud.camera.frames", qos: .userInitiated)
+    private let photoProcessingQueue = DispatchQueue(label: "com.cambud.camera.photo", qos: .userInitiated)
     private let photoOutput = AVCapturePhotoOutput()
     private let videoOutput = AVCaptureVideoDataOutput()
     private var input: AVCaptureDeviceInput?
@@ -122,7 +123,10 @@ final class CameraEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
             capturePending = false
             if let error { onPhoto?(.failure(error)); return }
             guard let data = photo.fileDataRepresentation() else { onPhoto?(.failure(CameraError.notReady)); return }
-            onPhoto?(.success(data))
+            photoProcessingQueue.async { [self] in
+                do { onPhoto?(.success(try PortraitPhoto.encode(data))) }
+                catch { onPhoto?(.failure(error)) }
+            }
         }
     }
 
@@ -143,8 +147,9 @@ final class CameraEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
         do {
             try VNImageRequestHandler(cvPixelBuffer: buffer, orientation: .up).perform([bodyRequest])
             let people = bodyRequest.results ?? []
-            var joints: [String: Joint] = [:]
-            if people.count == 1, let person = people.first {
+            var subjects: [[String: Joint]] = []
+            for person in people {
+                var joints: [String: Joint] = [:]
                 let names: [(String, VNHumanBodyPoseObservation.JointName)] = [
                     ("nose", .nose), ("leftShoulder", .leftShoulder), ("rightShoulder", .rightShoulder),
                     ("leftElbow", .leftElbow), ("rightElbow", .rightElbow), ("leftWrist", .leftWrist), ("rightWrist", .rightWrist),
@@ -156,8 +161,13 @@ final class CameraEngine: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
                         joints[name] = Joint(x: point.location.x, y: 1 - point.location.y, confidence: point.confidence)
                     }
                 }
+                // Reject weak false positives, but preserve partially visible people
+                // so the coach can ask the photographer to step back.
+                if joints.values.filter({ $0.confidence >= 0.35 }).count >= 4 {
+                    subjects.append(joints)
+                }
             }
-            onBody?(BodyReading(joints: joints, people: people.count, frameAspect: Double(CVPixelBufferGetWidth(buffer)) / Double(CVPixelBufferGetHeight(buffer))))
+            onBody?(BodyReading(joints: subjects.first ?? [:], people: subjects.count, frameAspect: Double(CVPixelBufferGetWidth(buffer)) / Double(CVPixelBufferGetHeight(buffer)), subjects: subjects))
         } catch { onBody?(.empty) }
         guard now - lastAnalysis > 2 else { return }
         lastAnalysis = now

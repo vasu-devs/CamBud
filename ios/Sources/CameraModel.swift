@@ -15,6 +15,8 @@ final class CameraModel {
     var captureData: Data?
     var needsSettings = false
     var body = BodyReading.empty
+    var bodySequence = 0
+    var readingSequence = 0
     private var wantsCamera = false
     private var permissionGeneration = 0
     private var countdownTask: Task<Void, Never>?
@@ -34,6 +36,7 @@ final class CameraModel {
             Task { @MainActor [weak self] in
                 guard let self, self.wantsCamera else { return }
                 self.reading = reading
+                self.readingSequence &+= 1
             }
         }
         engine.onBody = { [weak self] reading in
@@ -42,6 +45,7 @@ final class CameraModel {
                 // Compare anatomical joints in the unmirrored analysis frame.
                 // Only the preview/photo and reference rendering mirror for selfies.
                 self.body = reading
+                self.bodySequence &+= 1
             }
         }
         engine.onPhoto = { [weak self] result in
@@ -59,6 +63,12 @@ final class CameraModel {
     func start() async {
         guard !starting else { return }
         wantsCamera = true
+        #if targetEnvironment(simulator)
+        // Simulator UI tests exercise the honest camera-off screen, never a fake feed.
+        if ProcessInfo.processInfo.arguments.contains("--camera-unavailable") {
+            starting = false; running = false; return
+        }
+        #endif
         starting = true
         permissionGeneration += 1
         let generation = permissionGeneration
@@ -72,7 +82,7 @@ final class CameraModel {
         needsSettings = !authorized
         guard authorized else {
             starting = false
-            message = "Allow camera access in Settings to see pose guides over your live camera. You can still browse poses."
+            message = "Allow camera access in Settings to see automatic pose shadows over your scene. Your existing photos remain in My moments."
             return
         }
         engine.start(front: front)

@@ -31,28 +31,6 @@ final class PreviewView: UIView {
     }
 }
 
-struct PoseSilhouette: View {
-    let pose: Pose
-    var body: some View {
-        Image(pose.asset).resizable().scaledToFit()
-        .accessibilityHidden(true)
-    }
-}
-
-struct HumanPoseGuide: View {
-    let pose: Pose
-    let outline: Bool
-    var body: some View {
-        if outline {
-            Image(pose.asset).renderingMode(.template).resizable().scaledToFit()
-                .foregroundStyle(Theme.lime).shadow(color: Theme.lime.opacity(0.5), radius: 1)
-                .accessibilityHidden(true)
-        } else {
-            Image(pose.asset).resizable().scaledToFit().accessibilityHidden(true)
-        }
-    }
-}
-
 struct CompositionGrid: View {
     var body: some View {
         Canvas { context, size in

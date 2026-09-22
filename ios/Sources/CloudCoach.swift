@@ -3,14 +3,12 @@ import Observation
 
 struct DecisionContext: Codable, Equatable {
     let scene: String
-    let collection: String
-    let mood: String
-    let seatedOnly: Bool
+    let peopleCount: Int
     let recent: [String]
 }
 
 struct CloudSuggestion: Decodable {
-    let poseId: String
+    let planId: String
     let source: String
     let reason: String
 }
@@ -42,7 +40,7 @@ final class CloudCoach {
 
     func clear() { suggestion = nil; context = nil }
 
-    func suggest(_ input: DecisionContext, candidates: [Pose]) async {
+    func suggest(_ input: DecisionContext, candidates: [CompositionPlan]) async {
         clear()
         guard enabled, let endpoint, let sessionToken, Date().timeIntervalSince(lastRequest) >= 20 else { return }
         lastRequest = Date()
@@ -58,7 +56,7 @@ final class CloudCoach {
             let (data, response) = try await session.data(for: request)
             guard !Task.isCancelled, enabled, (response as? HTTPURLResponse)?.statusCode == 200, data.count < 4096 else { return }
             let value = try JSONDecoder().decode(CloudSuggestion.self, from: data)
-            guard candidates.contains(where: { $0.id == value.poseId }), ["local", "jev", "reasoning"].contains(value.source) else { return }
+            guard candidates.contains(where: { $0.id == value.planId }), ["local", "jev", "reasoning"].contains(value.source) else { return }
             suggestion = value
             context = input
         } catch { /* On-device ranking stays available offline and on timeout. */ }

@@ -2,46 +2,6 @@ import SwiftUI
 import StoreKit
 import ImageIO
 
-struct PoseLibraryView: View {
-    let poses: [Pose]
-    let favorites: Set<String>
-    let select: (Pose) -> Void
-    let save: (Pose) -> Void
-    @State private var query = ""
-    @State private var savedOnly = false
-    @State private var scene: Scene?
-    private var filtered: [Pose] {
-        poses.filter { pose in
-            (!savedOnly || favorites.contains(pose.id)) &&
-            (scene == nil || pose.scene.contains(scene!)) &&
-            (query.isEmpty || pose.name.localizedCaseInsensitiveContains(query))
-        }
-    }
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 19) {
-                Eyebrow(text: "A LITTLE INSPIRATION. ALL YOU.")
-                Text("Find your next pose.").font(.system(size: 29, weight: .medium, design: .rounded)).tracking(-1)
-                HStack {
-                    Toggle("Saved", isOn: $savedOnly).toggleStyle(.button)
-                    Spacer()
-                    Menu {
-                        Button("All settings") { scene = nil }
-                        ForEach(Scene.allCases) { value in Button(value.rawValue) { scene = value } }
-                    } label: { Label(scene?.rawValue ?? "All settings", systemImage: "line.3.horizontal.decrease") }
-                }.font(.caption)
-                if filtered.isEmpty {
-                    ContentUnavailableView("Your inspiration starts here", systemImage: "heart", description: Text("Save a pose with the heart, or try another search."))
-                }
-                ForEach(filtered) { pose in
-                    PoseRow(pose: pose, selected: false, saved: favorites.contains(pose.id), select: { select(pose) }, save: { save(pose) })
-                }
-            }.padding(20)
-        }.searchable(text: $query, prompt: "Find a pose")
-            .background(Theme.background).foregroundStyle(Theme.ink)
-    }
-}
-
 struct GalleryView: View {
     @Environment(PhotoLibrary.self) private var library
     let open: (Shot) -> Void
@@ -158,8 +118,8 @@ struct ProView: View {
                     if store.isPro {
                         Label("CamBud Studio unlocked", systemImage: "checkmark.seal.fill").font(.headline)
                     } else {
-                        plan("50 moments", subtitle: "50 saved photos · all pose guides", id: "com.cambud.photos.50")
-                        plan("200 moments", subtitle: "200 saved photos · all pose guides", id: "com.cambud.photos.200")
+                        plan("50 moments", subtitle: "50 saved photos · automatic solo & group shadows", id: "com.cambud.photos.50")
+                        plan("200 moments", subtitle: "200 saved photos · automatic solo & group shadows", id: "com.cambud.photos.200")
                         plan("CamBud Studio", subtitle: "Unlimited on-device photos · one-time purchase", id: PurchaseStore.productID)
                     }
                     if store.loading || store.busy { ProgressView() }
@@ -203,16 +163,16 @@ struct HelpView: View {
                 VStack(alignment: .leading, spacing: 25) {
                     Eyebrow(text: "YOUR POCKET-SIZED PHOTOGRAPHER")
                     Text("A good photo.\nWithout the guesswork.").font(.system(size: 32, weight: .medium, design: .rounded))
-                    step("01", "Find your setting", "Enable your camera. CamBud checks your surroundings and lighting on your iPhone. You can choose a setting yourself if the suggestion feels off.")
-                    step("02", "Make the pose your own", "Pick a pose, move and resize the silhouette, and step into the guide. Mirror it if that feels more natural. Adapt every movement to your comfort.")
-                    step("03", "Keep the moment", "Set a timer and capture. Guides never appear in your photo. Save a copy to Photos or share it from your gallery.")
+                    step("01", "Find your setting", "Open CamBud and allow camera access. It reads your scene and counts visible people on your iPhone. No scene or pose selection is required.")
+                    step("02", "Make the pose your own", "Take the numbered shadows from left to right. Solo, paired and group arrangements adapt automatically. Keep everyone visible and adapt each movement to your comfort.")
+                    step("03", "Keep the moment", "Set a timer and capture. The shadows hold steady during the countdown, then disappear during capture. Your saved 3:4 portrait contains only the camera image. Export or share from My moments.")
                     Label("Private by design", systemImage: "checkmark.shield").font(.headline)
                     if cloud.configured {
                         Toggle("Cloud pose suggestions", isOn: Binding(get: { cloud.enabled }, set: { cloud.enabled = $0; cloud.clear() }))
-                        Text("Optional: send your scene category, chosen collection, mood and recent pose IDs to our private service and its AI providers. No photos, video or joint coordinates leave your phone. Turn off at any time. On-device coaching continues offline.").font(.caption).foregroundStyle(Theme.muted)
+                        Text("Optional: send your scene category, detected people count and recent arrangement IDs to our private service and its AI providers. No photos, video or joint coordinates leave your phone. Turn off at any time. On-device coaching continues offline.").font(.caption).foregroundStyle(Theme.muted)
                     }
                     Text("No account, no advertising trackers, no photo uploads. Your photos are stored in CamBud on this iPhone and may be included in your normal device backup. Camera access stops when you leave the camera screen or background the app. Only photos you explicitly export are added to Photos.").font(.caption).lineSpacing(5).foregroundStyle(Theme.muted)
-                    Text("Scene suggestions are an estimate, not a guarantee. The guide compares approximate joint positions for coaching. Women and Men are collections you choose; CamBud never infers your gender. References are AI-created and editorially curated, not a live popularity feed.").font(.caption).lineSpacing(5).foregroundStyle(Theme.muted)
+                    Text("Scene suggestions are an estimate, not a guarantee. Numbered shadows are generated from anonymous vector poses and framing rules. Up to six people are supported. Detection and alignment are estimates; no gender or identity is inferred. The app cannot determine whether a physical standing spot is safe from a 2D camera image.").font(.caption).lineSpacing(5).foregroundStyle(Theme.muted)
                 }.padding(25)
             }.background(Theme.background)
                 .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }
