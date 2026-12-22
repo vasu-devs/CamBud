@@ -29,4 +29,4 @@ Jev/OpenAI adapters are present but disabled, unprovisioned and tested only with
 
 ## Distribution boundary
 
-Only a private GitHub source repository is authorized. No public website, App Store listing, TestFlight upload or financial agreement has been created. Signing, Apple membership, owner-approved production pricing, support/privacy URLs and App Review remain owner configuration after a proven native build.
+The source is public under the MIT licence. No public website, App Store listing, TestFlight upload or financial agreement has been created. Signing, Apple membership, owner-approved production pricing, support/privacy URLs and App Review remain owner configuration after a proven native build.

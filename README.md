@@ -1,6 +1,6 @@
 # CamBud — open the camera, step into the shadows
 
-Private native iPhone camera app for automatic scene-aware solo and group posing. **The app opens directly into the camera.** It reads the live scene, counts visible people and creates anonymous pose shadows that show where each person should stand. One person gets one shadow, two get a paired arrangement, three get a group arrangement. The saved photo is a clean upright 3:4 portrait.
+Native iPhone camera app for automatic scene-aware solo and group posing. **The app opens directly into the camera.** It reads the live scene, counts visible people and creates anonymous pose shadows that show where each person should stand. One person gets one shadow, two get a paired arrangement, three get a group arrangement. The saved photo is a clean upright 3:4 portrait.
 
 **Platform status:** iOS source implemented; native compilation and real-iPhone verification are still pending. This Windows workspace has no Xcode; XcodeBuildMCP failed with `spawn xcrun ENOENT`. The owner disallowed chargeable builds. No hosted runner, paid AI inference, public deployment or store upload was started.
 
@@ -56,3 +56,7 @@ Node 22+, no package installation. `http://localhost:4173` shows the camera inte
 - `server`: optional private Jev/reasoning gateway; paid requests disabled.
 
 The forest sample is [Unsplash photography](https://images.unsplash.com/photo-1441974231531-c6227db76b6e), used only by the local browser preview under the [Unsplash license](https://unsplash.com/license). Human photographic assets are no longer bundled. Shadows and app icon are code-generated.
+
+## Licence
+
+The code is [MIT](LICENSE). The forest photo in `web/assets` stays under the [Unsplash licence](https://unsplash.com/license).
